@@ -33,4 +33,5 @@ sequenceDiagram
         GP->>PS: Broadcast new state
         PS-->>S1: Update board
         PS-->>S2: Update board
+    end
 ```
