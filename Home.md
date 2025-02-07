@@ -1,5 +1,5 @@
 Welcome to the LearningElixir_ChessGame wiki!
-```Mermaid
+```mermaid
 sequenceDiagram
     participant P1 as Player 1
     participant S1 as Socket 1
