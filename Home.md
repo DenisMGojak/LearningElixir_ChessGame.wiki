@@ -35,3 +35,35 @@ sequenceDiagram
         PS-->>S2: Update board
     end
 ```
+
+
+Socket vs Presence 
+
+```mermaid
+graph TB
+    subgraph "Socket vs Presence Decision Tree"
+        Start[State Need] --> Q1{Multiple Users Need It?}
+        Q1 -->|No| Socket[Socket State]
+        Q1 -->|Yes| Q2{Survives Page Refresh?}
+        Q2 -->|No| Socket
+        Q2 -->|Yes| Q3{Needs Node Sync?}
+        Q3 -->|No| Socket
+        Q3 -->|Yes| Presence[Presence State]
+    end
+
+    subgraph "Socket Best Cases"
+        Socket --> S1[Form Input Values]
+        Socket --> S2[Selected Items]
+        Socket --> S3[UI Toggle States]
+        Socket --> S4[Search Filters]
+        Socket --> S5[Pagination State]
+    end
+
+    subgraph "Presence Best Cases"
+        Presence --> P1[Online Users List]
+        Presence --> P2[Game Room Players]
+        Presence --> P3[Typing Indicators]
+        Presence --> P4[Current User Activity]
+        Presence --> P5[Shared Cursors Position]
+    end
+```
