@@ -67,3 +67,22 @@ graph TB
         Presence --> P5[Shared Cursors Position]
     end
 ```
+
+```mermaid
+graph TB
+    subgraph "Socket Implementation"
+        S[Socket Connection] --> WS[WebSocket]
+        WS --> EP[Endpoint Configuration]
+        EP --> LV[LiveView Process]
+        
+        LV --> State[Socket State]
+        State --> |In Memory|BEAM[BEAM VM Process]
+    end
+
+    subgraph "Presence Implementation"
+        P[Presence] --> PS[PubSub]
+        PS --> |CRDT|Node1[Node 1]
+        PS --> |CRDT|Node2[Node 2]
+        PS --> |CRDT|Node3[Node 3]
+    end
+```
